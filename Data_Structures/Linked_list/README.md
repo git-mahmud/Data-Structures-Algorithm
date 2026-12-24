@@ -15,12 +15,10 @@ C++ implementations of the two most common linked list types, written for learni
 ## Folder Structure
 
 ```
-Linked List/
+Linked_list/
 ├── README.md
-├── Singly Linked List/
-│   └── singly_linked_list.cpp
-└── Doubly Linked List/
-    └── doubly_linked_list.cpp
+├── Singly_linked_list.cpp
+└── Doubly_linked_list.cpp
 ```
 
 ## Singly vs Doubly
@@ -35,7 +33,7 @@ Linked List/
 
 ## Singly Linked List
 
-**File:** `Singly Linked List/singly_linked_list.cpp`
+**File:** `Singly_linked_list.cpp`
 
 ```cpp
 struct node {
@@ -58,7 +56,7 @@ struct node {
 
 ## Doubly Linked List
 
-**File:** `Doubly Linked List/doubly_linked_list.cpp`
+**File:** `Doubly_linked_list.cpp`
 
 ```cpp
 struct node {
@@ -85,15 +83,13 @@ Requires a C++ compiler such as `g++`.
 
 **Singly Linked List**
 ```bash
-cd "Singly Linked List"
-g++ singly_linked_list.cpp -o singly_linked_list
+g++ Singly_linked_list.cpp -o singly_linked_list
 ./singly_linked_list
 ```
 
 **Doubly Linked List**
 ```bash
-cd "Doubly Linked List"
-g++ doubly_linked_list.cpp -o doubly_linked_list
+g++ Doubly_linked_list.cpp -o doubly_linked_list
 ./doubly_linked_list
 ```
 

@@ -2,7 +2,8 @@
 using namespace std;
 
 // Structure representing a node.
-struct node {
+struct node
+{
     int data;
     node *next;
 };
@@ -11,7 +12,8 @@ struct node {
 node *head = NULL, *tail = NULL;
 
 // Insert a node at the beginning.
-void insert_at_beginning() {
+void insert_at_beginning()
+{
     node *temp = new node();
 
     cout << "Enter value: ";
@@ -22,13 +24,15 @@ void insert_at_beginning() {
     head = temp;
 
     // If the list was empty, the new node is also the last node.
-    if (tail == NULL) {
+    if (tail == NULL)
+    {
         tail = temp;
     }
 }
 
 // Insert a node at the end.
-void insert_at_end() {
+void insert_at_end()
+{
     node *temp = new node();
 
     cout << "Enter value: ";
@@ -37,11 +41,14 @@ void insert_at_end() {
     // The new node will be the last node.
     temp->next = NULL;
 
-    if (head == NULL) {
+    if (head == NULL)
+    {
         // If the list is empty, both pointers point to the new node.
         head = temp;
         tail = temp;
-    } else {
+    }
+    else
+    {
         // Connect the current last node to the new node.
         tail->next = temp;
         tail = temp;
@@ -49,13 +56,16 @@ void insert_at_end() {
 }
 
 // Insert a node at position k (1-based indexing).
-void insert_at_k(int k) {
-    if (k < 1) {
+void insert_at_k(int k)
+{
+    if (k < 1)
+    {
         cout << "Invalid position." << endl;
         return;
     }
 
-    if (k == 1) {
+    if (k == 1)
+    {
         insert_at_beginning();
         return;
     }
@@ -63,11 +73,13 @@ void insert_at_k(int k) {
     node *cur = head;
 
     // Move to the node immediately before position k.
-    for (int i = 1; i < k - 1 && cur != NULL; i++) {
+    for (int i = 1; i < k - 1 && cur != NULL; i++)
+    {
         cur = cur->next;
     }
 
-    if (cur == NULL) {
+    if (cur == NULL)
+    {
         cout << "Invalid position." << endl;
         return;
     }
@@ -84,14 +96,17 @@ void insert_at_k(int k) {
     cur->next = temp;
 
     // Update tail if the new node is the last node.
-    if (temp->next == NULL) {
+    if (temp->next == NULL)
+    {
         tail = temp;
     }
 }
 
 // Delete the first node.
-void delete_at_beginning() {
-    if (head == NULL) {
+void delete_at_beginning()
+{
+    if (head == NULL)
+    {
         cout << "The list is already empty." << endl;
         return;
     }
@@ -102,7 +117,8 @@ void delete_at_beginning() {
     head = head->next;
 
     // If the list becomes empty, reset tail too.
-    if (head == NULL) {
+    if (head == NULL)
+    {
         tail = NULL;
     }
 
@@ -111,13 +127,16 @@ void delete_at_beginning() {
 }
 
 // Delete the last node.
-void delete_at_end() {
-    if (head == NULL) {
+void delete_at_end()
+{
+    if (head == NULL)
+    {
         cout << "The list is already empty." << endl;
         return;
     }
 
-    if (head == tail) {
+    if (head == tail)
+    {
         // Handle a list containing only one node.
         delete head;
         head = NULL;
@@ -128,7 +147,8 @@ void delete_at_end() {
     node *cur = head;
 
     // Find the node immediately before the last node.
-    while (cur->next != tail) {
+    while (cur->next != tail)
+    {
         cur = cur->next;
     }
 
@@ -141,18 +161,22 @@ void delete_at_end() {
 }
 
 // Delete the node at position k (1-based indexing).
-void delete_at_k(int k) {
-    if (head == NULL) {
+void delete_at_k(int k)
+{
+    if (head == NULL)
+    {
         cout << "The list is already empty." << endl;
         return;
     }
 
-    if (k < 1) {
+    if (k < 1)
+    {
         cout << "Invalid position." << endl;
         return;
     }
 
-    if (k == 1) {
+    if (k == 1)
+    {
         delete_at_beginning();
         return;
     }
@@ -160,12 +184,14 @@ void delete_at_k(int k) {
     node *cur = head;
 
     // Move to the node immediately before position k.
-    for (int i = 1; i < k - 1 && cur != NULL; i++) {
+    for (int i = 1; i < k - 1 && cur != NULL; i++)
+    {
         cur = cur->next;
     }
 
     // Check whether the requested position exists.
-    if (cur == NULL || cur->next == NULL) {
+    if (cur == NULL || cur->next == NULL)
+    {
         cout << "Invalid position." << endl;
         return;
     }
@@ -177,7 +203,8 @@ void delete_at_k(int k) {
     cur->next = temp->next;
 
     // Update tail if the deleted node was the last node.
-    if (temp == tail) {
+    if (temp == tail)
+    {
         tail = cur;
     }
 
@@ -186,8 +213,10 @@ void delete_at_k(int k) {
 }
 
 // Display all nodes.
-void display() {
-    if (head == NULL) {
+void display()
+{
+    if (head == NULL)
+    {
         cout << "The list is empty." << endl;
         return;
     }
@@ -196,7 +225,8 @@ void display() {
 
     cout << "Linked List: ";
 
-    while (cur != NULL) {
+    while (cur != NULL)
+    {
         cout << cur->data << " ";
         cur = cur->next;
     }
@@ -205,10 +235,12 @@ void display() {
 }
 
 // Delete the entire linked list.
-void delete_entire() {
+void delete_entire()
+{
     node *cur = head;
 
-    while (cur != NULL) {
+    while (cur != NULL)
+    {
         // Save the current node.
         node *temp = cur;
 
@@ -225,7 +257,8 @@ void delete_entire() {
 }
 
 // Reverse the linked list.
-void reverse() {
+void reverse()
+{
     node *cur = head;
     node *prev = NULL;
     node *next = NULL;
@@ -233,7 +266,8 @@ void reverse() {
     // The original first node becomes the last node.
     tail = head;
 
-    while (cur != NULL) {
+    while (cur != NULL)
+    {
         // Save the next node before reversing the link.
         next = cur->next;
 
@@ -249,7 +283,8 @@ void reverse() {
     head = prev;
 }
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 

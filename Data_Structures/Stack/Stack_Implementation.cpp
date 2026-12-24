@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
 // Structure representing a Stack.
@@ -12,13 +12,13 @@ struct Stack
 };
 
 // Creates a stack with the given capacity.
-Stack* createStack(int size)
+Stack *createStack(int size)
 {
-    Stack *s=new Stack;
+    Stack *s = new Stack;
 
-    s->top=-1;                 // Initially, the stack is empty.
-    s->stack_size=size;
-    s->items=new int[size];    // Allocates memory for the stack elements.
+    s->top = -1;               // Initially, the stack is empty.
+    s->stack_size = size;
+    s->items = new int[size];  // Allocates memory for the stack elements.
 
     return s;
 }
@@ -26,36 +26,36 @@ Stack* createStack(int size)
 // Checks whether the stack contains any elements.
 bool isEmpty(Stack *s)
 {
-    return s->top==-1;
+    return s->top == -1;
 }
 
 // Checks whether the stack has reached its maximum capacity.
 bool isFull(Stack *s)
 {
-    return s->top==s->stack_size-1;
+    return s->top == s->stack_size - 1;
 }
 
 // Inserts an element at the top of the stack.
-void push(Stack *s,int x)
+void push(Stack *s, int x)
 {
     // Inserting into a full stack causes Stack Overflow.
-    if(isFull(s))
+    if (isFull(s))
     {
-        cout<<"Stack Overflow"<<endl;
+        cout << "Stack Overflow" << endl;
         return;
     }
 
     // Increment top first, then insert the new element.
-    s->items[++s->top]=x;
+    s->items[++s->top] = x;
 }
 
 // Removes and returns the topmost element.
 int pop(Stack *s)
 {
     // Cannot remove an element from an empty stack.
-    if(isEmpty(s))
+    if (isEmpty(s))
     {
-        cout<<"Stack Underflow"<<endl;
+        cout << "Stack Underflow" << endl;
         return -1;
     }
 
@@ -66,7 +66,7 @@ int pop(Stack *s)
 // Returns the topmost element without removing it.
 int peek(Stack *s)
 {
-    if(isEmpty(s))
+    if (isEmpty(s))
         return -1;
 
     return s->items[s->top];
@@ -74,16 +74,16 @@ int peek(Stack *s)
 
 int main()
 {
-    Stack *s=createStack(5);
+    Stack *s = createStack(5);
 
-    push(s,5);
-    push(s,7);
-    push(s,1);
-    push(s,2);
+    push(s, 5);
+    push(s, 7);
+    push(s, 1);
+    push(s, 2);
 
-    cout<<peek(s)<<endl;  // 2
-    cout<<pop(s)<<endl;   // 2
-    cout<<peek(s)<<endl;  // 1
+    cout << peek(s) << endl;  // 2
+    cout << pop(s) << endl;   // 2
+    cout << peek(s) << endl;  // 1
 
     return 0;
 }
